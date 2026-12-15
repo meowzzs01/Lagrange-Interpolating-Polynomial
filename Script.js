@@ -1,7 +1,8 @@
 const MIN_POINTS = 2;
 const MAX_POINTS = 6;
+const DECIMALS = 6;
 
-// 3 Verified Textbook Sample Cases for Live Defense
+// 3 Verified Textbook Sample Cases (6-decimal precision)
 const SAMPLES = [
   {
     name: "Sample 1: Quadratic",
@@ -16,8 +17,8 @@ const SAMPLES = [
     name: "Sample 2: ln(2)",
     points: [
       { x: 1, y: 0 },
-      { x: 4, y: 1.3863 },
-      { x: 6, y: 1.7918 },
+      { x: 4, y: 1.386294 },
+      { x: 6, y: 1.791759 },
     ],
     targetX: 2,
   },
@@ -168,7 +169,7 @@ function solve() {
   const { result, steps } = lagrangeInterpolate(points, targetX);
 
   document.getElementById("resultLabel").textContent = `Interpolated Value P(${targetX})`;
-  document.getElementById("finalAnswer").textContent = result.toFixed(4);
+  document.getElementById("finalAnswer").textContent = result.toFixed(DECIMALS);
 
   const xs = points.map((p) => p.x);
   const minX = Math.min(...xs);
@@ -192,10 +193,10 @@ function solve() {
       <td><strong>L<sub>${s.i}</sub>(${targetX})</strong></td>
       <td>(${s.x}, ${s.y})</td>
       <td>
-        <strong>${s.basis.toFixed(4)}</strong>
+        <strong>${s.basis.toFixed(DECIMALS)}</strong>
         <span class="formula-sub">${s.formula}</span>
       </td>
-      <td><strong>${s.termValue.toFixed(4)}</strong></td>
+      <td><strong>${s.termValue.toFixed(DECIMALS)}</strong></td>
     `;
     stepsBody.appendChild(tr);
   });
@@ -259,6 +260,14 @@ function drawChart(pts, targetX, targetY) {
       plugins: {
         legend: {
           labels: { color: "#d4d4d8", font: { size: 11 } },
+        },
+        tooltip: {
+          callbacks: {
+            label: (context) => {
+              const pt = context.parsed;
+              return `${context.dataset.label}: (${pt.x.toFixed(DECIMALS)}, ${pt.y.toFixed(DECIMALS)})`;
+            },
+          },
         },
       },
       scales: {
