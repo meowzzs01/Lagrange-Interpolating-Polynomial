@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lagrange Interpolation Calculator</title>
+  <link rel="stylesheet" href="Style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="title-group">
+        <h1>Lagrange Interpolating Polynomial</h1>
+        <p>Estimate P(x) from 2 to 6 data points (x, y)</p>
+      </div>
+      <span id="pointCount" class="badge">3 / 6 points</span>
+    </header>
+
+    <main class="grid">
+      <!-- LEFT CARD: INPUTS -->
+      <section class="card left-card">
+        <div class="card-top">
+          <h2>1. Input Data</h2>
+          <div class="button-row">
+            <button type="button" id="sampleBtn" class="btn btn-secondary" title="Click to cycle through 3 textbook examples">Sample 1: Quadratic</button>
+            <button type="button" id="clearBtn" class="btn btn-ghost">Reset</button>
+          </div>
+        </div>
+
+        <div id="errorBox" class="error-box hidden"></div>
+
+        <div class="points-scroll">
+          <table class="input-table">
+            <thead>
+              <tr>
+                <th>i</th>
+                <th>x<sub>i</sub></th>
+                <th>y<sub>i</sub></th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="pointsBody"></tbody>
+          </table>
+        </div>
+
+        <button type="button" id="addBtn" class="btn btn-outline">+ Add Point (Max 6)</button>
+
+        <div class="bottom-controls">
+          <div class="target-group">
+            <label for="targetX">Target <strong>x</strong>:</label>
+            <input type="number" id="targetX" step="any" value="2.5" />
+          </div>
+          <button type="button" id="solveBtn" class="btn btn-primary">Calculate P(x)</button>
+        </div>
+      </section>
+
+      <!-- RIGHT CARD: OUTPUTS & GRAPH -->
+      <section class="card right-card">
+        <div class="result-banner">
+          <div>
+            <span class="result-label" id="resultLabel">Interpolated Value P(2.5)</span>
+            <div class="result-value" id="finalAnswer">7.2500</div>
+          </div>
+          <div id="rangeNote" class="range-tag">Within data range</div>
+        </div>
+
+        <div class="output-split">
+          <!-- Step-by-Step Table -->
+          <div class="steps-pane">
+            <h3>Step-by-Step Basis Terms</h3>
+            <div class="table-wrap">
+              <table class="steps-table">
+                <thead>
+                  <tr>
+                    <th>Term</th>
+                    <th>Point</th>
+                    <th>Basis L<sub>i</sub>(x)</th>
+                    <th>y<sub>i</sub> &times; L<sub>i</sub>(x)</th>
+                  </tr>
+                </thead>
+                <tbody id="stepsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Visual Graph -->
+          <div class="chart-pane">
+            <h3>Visual Graph</h3>
+            <div class="chart-box">
+              <canvas id="lagrangeChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="Script.js"></script>
+</body>
+</html>
